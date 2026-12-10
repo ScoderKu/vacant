@@ -13,8 +13,9 @@ This section turns the approved VACANT design baseline into an executable, revie
 4. [Product Backlog](03_PRODUCT_BACKLOG.md) — task IDs, dependencies, estimates and completion checks.
 5. [Roadmap & Milestones](04_ROADMAP_AND_MILESTONES.md) — project phases and exit gates.
 6. [Sprint Plan](05_SPRINT_PLAN.md) — the initial prototype work sequence.
-7. [Risk Register](06_RISK_REGISTER.md) — scope, design, technical and production risks.
-8. [Task Template](../templates/TASK_SPEC_TEMPLATE.md) — reusable task specification.
+7. [Sprint 0 Execution Log](SPRINT_0_EXECUTION_LOG.md) — repository implementation status and outstanding local verification.
+8. [Risk Register](06_RISK_REGISTER.md) — scope, design, technical and production risks.
+9. [Task Template](../templates/TASK_SPEC_TEMPLATE.md) — reusable task specification.
 
 ## Relationship to the design baseline
 
@@ -35,7 +36,7 @@ If a production document appears to conflict with an approved design document, t
 
 ## Current stage
 
-**Prototype kickoff / project setup.** The repository currently contains documentation; the Godot project and gameplay implementation are not yet present on the main branch. The first work is to establish the project and validate a small, playable experience.
+**Prototype kickoff / project setup.** The repository contains the Godot project root and the initial documentation. Sprint 0 repository work is being completed; local editor/runtime validation is tracked separately in the Sprint 0 Execution Log.
 
 The detailed Behavioral Loop and formal Puzzle Rules remain OPEN. Prototype work may validate movement, interaction, clues, a small puzzle, audio and a standalone authored environmental change. It must not silently define the complete Loop or final puzzle framework.
 
@@ -49,3 +50,12 @@ The detailed Behavioral Loop and formal Puzzle Rules remain OPEN. Prototype work
 - **DONE** — task acceptance checks passed.
 - **VALIDATED** — tested with repeatable evidence in a representative build or playtest.
 - **DEFERRED** — intentionally outside the current milestone.
+
+## Source of truth
+
+- Design baseline: numbered documents directly under docs/.
+- Production planning and task status: docs/production/.
+- Technical proposals and test guidance: docs/technical/.
+- If documents conflict, the latest explicit developer-approved decision takes precedence.
+- Detailed Behavioral Loop rules, formal Puzzle Rules and the exact 50% threshold inclusivity remain OPEN.
+- All repository and player-facing content is authored in English.
