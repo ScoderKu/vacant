@@ -1,5 +1,16 @@
 # Documentation Changelog
 
+## 2026-12-10 — Sprint 0 project foundation
+
+- Confirmed the repository-root Godot project is the project entry point.
+- Added a minimal bootstrap Main Scene and set it as the startup scene.
+- Added the approved baseline InputMap actions for movement, running, interaction, inspection and pause.
+- Added minimal initial folders for assets, scenes, scripts, data and tests.
+- Expanded Git ignore rules for generated Godot translation binaries while preserving import metadata.
+- Added a Sprint 0 execution log that distinguishes repository changes from local Godot Editor validation.
+- Kept the Compatibility renderer as an initial candidate; renderer selection remains subject to Compatibility vs Mobile benchmarking.
+- Local editor/runtime checks remain pending developer confirmation.
+
 ## 2026-12-10 — Production and technical planning v1.3
 
 - Added production management, requirements, prototype acceptance criteria, the 30-task prototype backlog, roadmap, sprint plan and risk register.

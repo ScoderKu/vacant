@@ -2,7 +2,7 @@
 
 **Documentation baseline:** v1.3  
 **Last updated:** 2026-12-10  
-**Project stage:** Prototype kickoff / project setup
+**Project stage:** Prototype kickoff / Sprint 0
 
 ## Reading order
 
@@ -11,7 +11,7 @@
 3. Read Event & Level Progression and Save, Profile & Timeline for campaign progression and persistence rules.
 4. Read Technical Direction and Performance & Compatibility for the technical baseline.
 5. Read Open Decisions before implementing any unresolved mechanic.
-6. Read Production documentation for requirements, backlog, roadmap and acceptance checks.
+6. Read Production documentation for requirements, backlog, roadmap, acceptance checks and current execution status.
 7. Read Technical documentation for proposed architecture, code style and tests.
 8. Use the templates when authoring individual levels, events, features or tasks.
 
@@ -57,6 +57,7 @@ See [Production Documentation](production/README.md) for:
 - Product backlog PRO-001–PRO-030.
 - Roadmap and milestone gates.
 - Initial sprint plan.
+- [Sprint 0 Execution Log](production/SPRINT_0_EXECUTION_LOG.md).
 - Production risk register.
 
 ## Technical documentation
