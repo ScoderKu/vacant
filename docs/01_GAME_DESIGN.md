@@ -16,6 +16,7 @@ The game does not confirm a supernatural explanation. Fear comes from inconsiste
 - Connected local stories.
 - Realistic with ambiguous elements.
 - Combat and chase sequences are not the focus.
+- The current narrative direction does not include visible characters. Storytelling is carried by locations, objects, documents, photographs, recordings and traces left behind.
 
 ## 3. Core experience loop
 
@@ -56,6 +57,8 @@ Primary delivery methods:
 - Contradictions between evidence sources.
 
 Avoid long exposition. Each piece of evidence should contribute a discovery, emotional beat, clue, or useful ambiguity.
+
+The current direction avoids visible on-screen characters. Do not introduce a visible character, scripted human encounter or character-led exposition without reviewing the effect on the intended loneliness, production scope and narrative direction.
 
 ### Protected protagonist twist
 
