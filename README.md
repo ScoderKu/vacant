@@ -4,15 +4,21 @@
 
 VACANT is a first-person psychological-horror exploration and puzzle game built around environmental behavior, connected stories, and the feeling of becoming trapped in an otherwise physically plausible world.
 
-The project is in **Design / Pre-production**. This repository is the source of truth for project-facing design and production documentation. All repository documentation and all player-facing in-game text are written in **English**. Private design discussions may use Vietnamese; they are not project documentation unless deliberately translated, reviewed, and approved.
+The project is in **Prototype Kickoff / Project Setup**. This repository is the source of truth for project-facing design, production and technical documentation. All repository documentation and all player-facing in-game text are written in **English**. Private design discussions may use Vietnamese; they are not project documentation unless deliberately translated, reviewed and approved.
 
 ## Project status
 
-The approved design baseline is intentionally revisable. Prototype results, playtests, performance measurements, and production realities may justify changes. **Approved Baseline** means the current agreed direction, not an immutable rule.
+The approved design baseline is intentionally revisable. Prototype results, playtests, performance measurements and production realities may justify changes. **Approved Baseline** means the current agreed direction, not an immutable rule.
+
+Prototype implementation is starting before all full-game design questions are resolved. The detailed Behavioral Loop and formal Puzzle Rules remain OPEN and will continue to be developed alongside the prototype. The first prototype is deliberately limited; it does not implement the complete Profile/Timeline/Replay/Save Barrier architecture.
+
+The repository currently contains documentation and planning material. A Godot project and gameplay implementation have not yet been added to the main branch.
 
 ## Documentation
 
 Start with the [Documentation Index](docs/README.md).
+
+### Design baseline
 
 | Document | Scope |
 |---|---|
@@ -23,10 +29,15 @@ Start with the [Documentation Index](docs/README.md).
 | [Save, Profile & Timeline](docs/04_SAVE_PROFILE_TIMELINE.md) | Profiles, Campaign Timelines, Replay, Safe Zones and Save Barriers |
 | [Technical Direction](docs/05_TECHNICAL_DIRECTION.md) | Godot 4 architecture and project organization proposals |
 | [Performance & Compatibility](docs/06_PERFORMANCE_AND_COMPATIBILITY.md) | iGPU targets, test hardware, renderer evaluation and content budgets |
-| [Production Plan](docs/07_PRODUCTION_PLAN.md) | Pre-production, prototype, Vertical Slice and production workflow |
+| [Production Plan](docs/07_PRODUCTION_PLAN.md) | Prototype-first process, Vertical Slice and production workflow |
 | [Open Decisions](docs/08_OPEN_DECISIONS.md) | Unresolved decisions, assumptions and risks |
 | [Language Policy](docs/09_LANGUAGE_POLICY.md) | Repository language, player-facing text and localization |
-| [Templates](docs/templates/) | Level, event and feature specification templates |
+
+### Production and technical planning
+
+- [Production Documentation](docs/production/README.md) — requirements, backlog PRO-001–PRO-030, acceptance criteria, roadmap, sprint plan and risks.
+- [Technical Documentation](docs/technical/README.md) — proposed system architecture, GDScript conventions and test plan.
+- [Templates](docs/templates/) — level, event, feature and task specifications.
 
 ## Core principles
 
@@ -39,4 +50,4 @@ Start with the [Documentation Index](docs/README.md).
 
 ## Repository status
 
-This documentation describes the agreed design direction. It does not claim that a Godot project, gameplay systems, or performance targets have already been implemented or validated.
+Documentation and planning are in place. The Godot project, gameplay systems, prototype and performance targets are not yet implemented or validated on the main branch.
