@@ -1,116 +1,105 @@
-# 07 — Production Plan & Milestones
+# 07 — Production Plan
 
-**Status:** PROPOSED roadmap based on APPROVED scope and targets.  
+**Status:** APPROVED PROCESS DIRECTION; schedule and estimates remain provisional.  
 **Last updated:** 2026-12-10
 
-## 1. Current stage
+## 1. Production philosophy
 
-Design / Pre-production. The main baseline exists, but detailed Behavioral Loop rules and Puzzle Rules remain open. Full production should not begin until those sections are completed enough to support a representative prototype and Technical Blueprint.
+VACANT is a solo-developed indie project. The primary risks are scope growth, overbuilding systems before validating them, and spending time on content that does not materially improve the player experience.
 
-## 2. Recommended sequence
+Prioritize:
+1. Core gameplay.
+2. Atmosphere and narrative.
+3. Performance and accessibility.
+4. Content and visual quality.
+5. Optional features.
 
-### Phase 0 — Complete remaining design
+## 2. Prototype objective
 
-- Refine Behavioral Loop: triggers, loop cycles, state changes, resolution, edge cases and safe progression.
-- Refine Puzzle Rules: clue standards, fail states, puzzle difficulty, retry behavior and hint hooks.
-- Resolve the Main Location threshold at exactly 50% (>=50% versus >50%).
-- Finish a representative level/event design and save-flow edge cases.
+Create a 10–20 minute prototype that proves the core experience rather than a broad feature showcase.
 
-**Exit condition:** No unresolved rule that would force major rework of the prototype's core loop.
-
-### Phase 1 — Technical foundation
-
-- Create Godot 4 project and Git workflow.
-- Establish input actions, player controller baseline and interaction prototype.
-- Create initial folder structure and code conventions.
-- Set up a benchmark scene to compare Compatibility and Mobile renderers.
-
-**Exit condition:** A clean project can run the test scene in exported builds and on target machines.
-
-### Phase 2 — Core gameplay prototype
-
-- Player movement and camera.
-- Interaction detection and contextual prompts.
-- Controlled object pickup/hold/inspection/place.
-- Representative environment state change.
-- One puzzle designed under the finalized Puzzle Rules.
-
-**Exit condition:** A player can complete a small end-to-end gameplay sequence without developer intervention.
-
-### Phase 3 — Progression and persistence prototype
-
-- One Main Event, 5–6 test Man only as needed to validate event progression, and 1–2 Ex examples.
-- Main Location threshold and Main Loop state.
-- Loop Save Barrier.
+Proposed scope:
+- One main room.
+- One corridor.
+- One side room.
+- Basic first-person movement.
+- Contextual interaction.
+- One controlled hold/inspect/place object.
+- One main puzzle (a second only if the first is already stable).
+- 2–4 clues.
+- One or two authored environmental changes.
+- Ambient and interaction audio.
 - One Safe Zone.
-- Checkpoint and Safe Zone Manual Save.
-- Playtime tracking and completion UI.
-- Add Profile/Timeline/Replay architecture after the single-Timeline save path is stable.
+- One checkpoint and a basic save/load test.
+- A representative performance benchmark.
 
-**Exit condition:** Save/load, Loop activation and progression safety tests pass.
+Avoid custom asset production unless a placeholder cannot communicate the intended interaction.
 
-### Phase 4 — Vertical Slice
+## 3. Vertical Slice
 
-Target 10–20 minutes with:
-- One room, corridor and side room.
-- One complete puzzle.
-- 2–4 clues.
-- One or two environmental changes.
-- Audio atmosphere.
-- One Safe Zone/checkpoint.
-- Representative event progression.
+After the prototype proves the core loop, build a polished 10–20 minute Vertical Slice with:
+- A complete small narrative beat.
+- Representative art direction.
+- Final-intent audio approach.
+- Main/Man/Ex event structure in miniature.
+- One loop-related scenario only after its detailed design is approved.
+- Save/load and completion UI.
+- iGPU performance validation.
 
-**Exit condition:** The intended emotional experience is demonstrable; benchmark target is credible; playtest feedback is actionable.
+The Vertical Slice should answer whether the game is compelling, understandable, feasible and performant.
 
-### Phase 5 — Validation and scope review
+## 4. Suggested production phases
 
-- Run playtests with people unfamiliar with the design.
-- Check whether they understand interaction and clues without excessive guidance.
-- Check whether the loop feels oppressive but fair.
-- Benchmark on UHD 620 and Radeon 660M class systems.
-- Re-estimate content and production effort.
+1. **Design closure:** Finish the detailed Behavioral Loop and Puzzle Rules; resolve remaining high-impact decisions.
+2. **Technical foundation:** Create the Godot project structure, input, player controller and interaction baseline.
+3. **Core systems:** Implement controlled object handling, event state, environment state and audio foundations.
+4. **Save foundation:** Implement one Profile/Timeline, checkpoint, Safe Zone-only Manual Save and Main Loop Save Barrier tests.
+5. **Prototype:** Assemble the small playable environment and test the core experience.
+6. **Vertical Slice:** Polish the representative experience and validate the performance targets.
+7. **Production planning:** Re-estimate content, time and budget from measured results.
+8. **Full production:** Build the five areas using reusable systems and controlled event budgets.
 
-**Exit condition:** The team-of-one (developer) has evidence to proceed with full content production and an updated schedule/budget.
+Do not begin full content production before the Vertical Slice is accepted.
 
-### Phase 6 — Full content production
+## 5. Feature workflow
 
-- Build Areas 01–05 using reusable systems.
-- Author each M/Man/Ex event.
-- Produce narrative evidence, art, environment and audio.
-- Integrate localization, accessibility, save reliability and performance tests throughout production.
+Every feature should follow:
+1. Design the smallest useful behavior.
+2. Prototype it.
+3. Test gameplay and edge cases.
+4. Measure performance/storage impact where relevant.
+5. Review against approved design constraints.
+6. Approve or revise.
+7. Integrate and document.
 
-## 3. Prototype boundary
+Use one independently testable feature at a time. Avoid large unverified code changes.
 
-The first playable prototype should remain deliberately small:
-- 10–20 minutes.
-- One main room, one corridor, one side room.
-- One primary puzzle (a second only if needed to validate a different core mechanic).
-- 2–4 clues.
-- One or two environment changes.
-- One representative interactable object.
-- Basic ambience and interaction audio.
-- One Safe Zone/checkpoint.
+## 6. Event and content budget
 
-Do not build all five areas, all narrative documents, the full Profile UI or every save edge case before the vertical slice proves the core experience.
+Each area targets:
+- One Main Event.
+- Five to six Mandatory Events.
+- One to two Extra Events.
+- Exactly one Safe Zone.
 
-## 4. Solo-development rules
+Across five areas, this is approximately 35–45 events including Main Events. Not every event should be a bespoke complex puzzle. Classify events Small, Medium or Large and reuse interaction/puzzle patterns.
 
-- Implement one independently testable feature at a time.
-- Avoid creating a unique system for each event.
-- Reuse interaction, placement, trigger, event and save patterns.
-- Keep assets modular and intentionally reused.
-- Use small Git commits/feature branches.
-- Record design changes and technical debt.
-- Do not treat AI-generated code as tested until it runs in Godot and is reviewed.
+## 7. Version control and documentation
 
-## 5. Scope control checklist
+- Use Git feature branches.
+- Keep main stable.
+- Use concise, reviewable commits.
+- Create pull requests for significant design or code changes.
+- Keep repository documentation and player-facing content in English.
+- Update related documents and CHANGELOG.md whenever an approved decision changes.
+
+## 8. Scope control
 
 Before adding a feature, ask:
-1. Does it improve gameplay, UX, story or accessibility in a meaningful way?
-2. Can an existing system already solve the problem?
-3. What is the implementation and test cost?
-4. What is the CPU/GPU/RAM/storage cost?
-5. Does it create more content or save-state edge cases?
-6. Can it be postponed until after the vertical slice?
+- Does it improve gameplay, UX, accessibility or narrative?
+- Can an existing system already provide the behavior?
+- What is the solo-development cost?
+- What is the CPU/GPU/RAM/storage impact?
+- Does it create more QA or save-state complexity than its value justifies?
 
-If value is small and cost/risk is high, defer or remove it.
+If the value is low and cost is high, defer or remove it.

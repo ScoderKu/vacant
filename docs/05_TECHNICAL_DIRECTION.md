@@ -1,166 +1,123 @@
 # 05 — Technical Direction
 
-**Status:** PROPOSED architecture direction; final architecture follows design completion and prototype validation.  
+**Status:** PROPOSED architecture direction; final implementation must be tested in Godot 4.  
 **Last updated:** 2026-12-10
 
 ## 1. Technology baseline
 
 - Engine: Godot 4.
 - Language: GDScript.
-- Primary platform: desktop first (Windows, macOS, Linux target direction).
-- Android/iOS are later port targets, not first-phase constraints.
-- External code editor: VS Code with Godot Tools may be used alongside Godot Editor. Godot remains required for scenes, nodes, resources, debugging and exported builds.
+- Initial target: desktop.
+- Repository language and player-facing game language: English.
+- Prefer built-in Godot systems and small reusable components over custom frameworks.
 
-## 2. Architectural principles
+## 2. Architecture principles
 
-- Prefer small, reusable systems over a large generic framework.
-- Prefer data-driven event dependencies and stable IDs.
-- Event-driven state updates; avoid polling every object every frame without a need.
-- Keep scene-specific presentation separate from campaign progression/save state.
-- Do not let every interactable object implement its own unrelated interaction framework.
-- Avoid overengineering before a prototype proves the need.
+- Keep each system responsible for one clear domain.
+- Prefer event-driven state changes over continuous polling.
+- Use stable IDs for persistent objects and events.
+- Separate authored data from runtime state.
+- Make Save/Load independent of transient scene-tree node paths.
+- Avoid premature generalization; add abstractions only when repeated use is demonstrated.
+- Keep feature work small and independently testable.
 
-## 3. High-level system map (proposed)
+## 3. Proposed core systems
 
-```text
-Game Bootstrap
-├── Profile Manager
-├── Timeline / Campaign Manager
-├── Save Manager
-├── Settings / Input Manager
-└── Area Loader
-    └── Current Area
-        ├── Player Controller
-        │   ├── Camera
-        │   └── Interaction Controller
-        ├── Interactable Objects
-        │   ├── Observe
-        │   ├── Use
-        │   └── Hold / Inspect / Place
-        ├── Event / Progression Manager
-        │   ├── Main Event
-        │   ├── Mandatory Events
-        │   └── Extra Events
-        ├── Environment State Manager
-        ├── Audio / Ambience
-        └── UI
-```
+| System | Responsibility |
+|---|---|
+| Player Controller | Movement, camera, input |
+| Interaction Controller | Target detection, contextual prompt, interaction dispatch |
+| Object Handling | Hold, inspection, rotation and controlled placement |
+| Event Manager | Event availability, dependencies and completion |
+| World State Manager | Authored environmental states and transitions |
+| Puzzle Manager | Puzzle state and clue/interaction conditions |
+| Narrative/Interactable Data | Documents, recordings and evidence |
+| Save Manager | Checkpoint, Manual Save, autosave, Save Barrier |
+| Profile/Timeline Manager | Profiles, campaigns, replay branches |
+| Audio Manager | Ambient layers, interaction sounds and positional cues |
+| UI Manager | Menus, prompts, accessibility and completion screens |
 
-This is an architectural direction, not a mandatory exact node tree.
+Detailed Behavioral Loop and Puzzle Rules remain OPEN. Architecture should support authored states and events without prematurely defining their final behavior.
 
-## 4. Proposed system responsibilities
+## 4. Suggested project organization
 
-### Player Controller
-
-- Movement, camera, input state and basic movement comfort options.
-- Avoid combat/health/stamina responsibilities.
-
-### Interaction Controller
-
-- Detect valid target in front of camera (e.g. RayCast3D).
-- Evaluate distance and target availability.
-- Display a contextual action label.
-- Dispatch interaction through a common interface/signal.
-
-### Hold / Inspection / Placement
-
-- Controlled held-object anchor in front of camera.
-- Inspection mode for rotation.
-- Validated placement points/surfaces.
-- Collision checks to prevent clipping/unreachable drops.
-
-### Event / Progression Manager
-
-- Owns Main/Man/Ex state and dependencies.
-- Uses stable event IDs.
-- Receives completion signals from gameplay components.
-- Does not derive progression solely from a scene's current node layout.
-
-### Environment State Manager
-
-- Stores authored world-state changes.
-- Applies changes deterministically.
-- Differentiates player-controlled and environment-controlled objects.
-- Never silently invalidates required progression.
-
-### Save Manager
-
-- Serializes Profile, Timeline, event state, environment state, playtime and save epoch.
-- Enforces checkpoint/manual/loop barrier/replay archive rules.
-- Uses versioned save data and crash-safe writes.
-
-### Audio Manager
-
-- Controls ambience, effects and music categories.
-- Supports positional and environmental audio.
-- Supports optional audio captions for relevant cues.
-
-## 5. Godot implementation direction
-
-Potential built-in tools/components (choose as needed during prototype):
-- `CharacterBody3D` for the first-person player controller.
-- `Camera3D` for view control.
-- `RayCast3D` for contextual interaction detection.
-- `Area3D` for trigger/overlap detection where appropriate.
-- `Marker3D` for held-object anchors or placement points.
-- `InputMap` for action bindings and remapping.
-- Resources or data files for event definitions and dependencies.
-- `user://` for local save/config data.
-
-Do not interpret this list as a requirement to use all nodes or classes in every feature.
-
-## 6. Project organization (proposed)
-
-```text
+~~~text
 res://
+├── assets/
+│   ├── audio/
+│   ├── materials/
+│   ├── models/
+│   ├── textures/
+│   └── fonts/
 ├── scenes/
-│   ├── core/
+│   ├── areas/
 │   ├── player/
 │   ├── interactables/
 │   ├── ui/
-│   └── areas/
+│   └── shared/
 ├── scripts/
 │   ├── core/
 │   ├── player/
 │   ├── interaction/
 │   ├── events/
-│   ├── environment/
+│   ├── world_state/
+│   ├── puzzles/
+│   ├── narrative/
 │   ├── save/
+│   ├── profiles/
 │   ├── audio/
 │   └── ui/
-├── resources/
+├── data/
 │   ├── events/
-│   ├── settings/
-│   └── audio/
-├── assets/
-│   ├── models/
-│   ├── materials/
-│   ├── textures/
-│   ├── audio/
-│   └── fonts/
-└── localization/
-```
+│   ├── areas/
+│   ├── localization/
+│   └── settings/
+└── tests/
+    ├── scenes/
+    └── test_cases/
+~~~
 
-Refine folder boundaries as the prototype reveals natural ownership. Avoid creating empty abstraction layers solely to match a diagram.
+This is a starting proposal, not a mandatory folder structure. Adapt it to actual project growth.
 
-## 7. Code and collaboration conventions
+## 5. Scene and resource strategy
 
-- One independently testable feature per branch/change set where practical.
-- Small commits with clear messages.
-- Do not edit `main` directly for experimental features; use feature branches.
-- Test in Godot after each meaningful change.
-- Document public signals, event IDs and save schema changes.
-- Avoid large unreviewed code dumps.
-- Keep a clear distinction between design proposals and implemented/validated behavior.
+- Use reusable scenes for repeated props and interactables.
+- Use Resources or another data-driven format for event definitions and reusable configuration.
+- Keep runtime state separate from authored Resource data.
+- Prefer modular environments and area-level scene composition.
+- Load only the area and supporting content required for the current experience.
+- Do not let a scene-tree node path become the sole persistent identifier for a save record.
 
-## 8. Architecture items not yet final
+## 6. Input strategy
 
-- Exact autoload/singleton list.
-- Exact scene ownership and dependency injection strategy.
-- Event data Resource format versus JSON/config files.
-- Detailed save file format, encryption/checksum strategy and migration code.
-- Exact UI scene hierarchy.
-- Final renderer choice.
-- Detailed Behavioral Loop and Puzzle Rules implementation.
+Use Godot InputMap actions rather than hardcoding key checks throughout gameplay scripts. UI should expose remappable keyboard controls and later controller mappings. Keep context-sensitive interaction centralized.
 
-These should be decided incrementally after the remaining gameplay design is complete.
+## 7. Save architecture implementation strategy
+
+Build incrementally:
+1. One Profile and one Campaign Timeline.
+2. Checkpoint and Safe Zone-only Manual Save.
+3. Reliable serialized event/world state.
+4. Main Loop Save Barrier with crash-safe write/validate/invalidate ordering.
+5. Area Entry Snapshots and Completion Records.
+6. Multiple Profiles and Timeline replay branching.
+
+Do not implement every layer before the core Save/Load flow has been tested.
+
+## 8. Performance-aware engineering
+
+- Avoid per-frame polling for state that changes only on events.
+- Avoid unrestricted physics on decorative objects.
+- Keep shader complexity modest.
+- Reuse meshes, materials and scenes.
+- Profile exported builds on iGPU hardware.
+- Measure before optimizing; do not assume editor performance represents exported-game performance.
+
+## 9. Development workflow
+
+- Use feature branches.
+- Make small, reviewable commits.
+- Keep main stable.
+- Test each feature in a dedicated test scene where practical.
+- Update the related English documentation when approved design or implementation behavior changes.
+- Do not merge untested code into the baseline branch.

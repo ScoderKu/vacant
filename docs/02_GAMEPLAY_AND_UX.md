@@ -1,6 +1,6 @@
 # 02 — Gameplay & UX Specification
 
-**Status:** APPROVED BASELINE (giá trị điều khiển cần prototype tuning)  
+**Status:** APPROVED BASELINE; numeric tuning values require prototype validation.  
 **Last updated:** 2026-12-10
 
 ## 1. Player movement
@@ -12,7 +12,7 @@
 | W / A / S / D | Move |
 | Mouse | Look |
 | Shift | Run |
-| E | Contextual interaction / pick / place |
+| E | Contextual interaction / pick up / place |
 | Hold RMB | Inspect held object |
 | Esc | Pause |
 
@@ -20,10 +20,10 @@
 - No stamina.
 - No default jump or crouch; add only if a specific level design need justifies it.
 - No climbing/vaulting system in the current baseline.
-- Run is for traversal/rhythm, not a mandatory dodge/timed survival mechanic.
-- Motion should feel predictable; avoid excessive inertia or movement lockouts.
+- Running is for traversal and pacing, not a mandatory dodge or timed-survival mechanic.
+- Movement should feel predictable; avoid excessive inertia or unnecessary movement lockouts.
 
-### Initial tuning values (PROPOSED, not validated)
+### Initial tuning values — PROPOSED, not validated
 
 - Walk speed: approximately 3 m/s.
 - Run speed: approximately 4.5–5 m/s.
@@ -31,11 +31,11 @@
 - Camera bob: Off / Low / Normal.
 - Motion blur: Off by default.
 
-Tune using playtests, comfort feedback and benchmark scenes.
+Tune through playtests, comfort feedback and benchmark scenes.
 
 ## 2. Interaction model
 
-One primary contextual interaction button (E). Prompt examples:
+Use one primary contextual interaction button (E). Prompt examples:
 - Open
 - Examine
 - Take
@@ -45,7 +45,7 @@ Only show the prompt when the target is actually interactable. Avoid outlines an
 
 ### Object classes
 
-- **Observe:** inspect visually/read/listen; cannot be moved.
+- **Observe:** inspect visually, read or listen; cannot be moved.
 - **Use:** operate a device, door, switch or other designed control.
 - **Manipulate:** selected objects can be picked up, held, inspected and placed.
 
@@ -53,12 +53,12 @@ Not every prop is interactable. Avoid unrestricted physics simulation.
 
 ## 3. Controlled object manipulation
 
-Approved direction: controlled manipulation (not free physics).
+Approved direction: controlled manipulation, not free physics.
 
 Hybrid hold/inspection UX:
 1. Press E on a valid object to pick it up.
-2. Object is held at a controlled position in front of camera.
-3. Player can continue looking and, where appropriate, moving.
+2. The object is held at a controlled position in front of the camera.
+3. The player can continue looking and, where appropriate, moving.
 4. Hold RMB to enter inspection mode and rotate/inspect the object with mouse input.
 5. Release RMB to return to normal hold mode.
 6. Use E contextually to place or release at a valid location.
@@ -69,16 +69,16 @@ Constraints:
 - Use controlled placement zones or validated surfaces where appropriate.
 - Prevent critical objects from becoming permanently lost.
 - Do not make every object physics-interactive.
-- Exact collision, rotation and placement behavior is implementation detail to test in prototype.
+- Exact collision, rotation and placement behavior must be tested in prototype.
 
 ## 4. Environmental object ownership
 
-To prevent confusing player changes with authored world changes, classify relevant objects:
+Classify relevant objects as:
 - Player-controlled objects.
 - Environment-controlled objects.
 - Fixed/observe-only objects.
 
-Environmental systems must not silently overwrite a player-controlled object's state unless a specific authored event explicitly defines the behavior and preserves progression safety.
+Environmental systems must not silently overwrite a player-controlled object's state unless a specific authored event defines the behavior and preserves progression safety.
 
 ## 5. HUD principles
 
@@ -93,7 +93,7 @@ Minimal HUD:
 
 ## 6. Timer and completion UI
 
-Timer is a neutral statistic, not a countdown, score, ranking or performance pressure mechanic.
+Timer is a neutral statistic, not a countdown, score, ranking or performance-pressure mechanic.
 
 - Never display time during gameplay.
 - Never display time in Pause Menu or Settings.
@@ -101,31 +101,31 @@ Timer is a neutral statistic, not a countdown, score, ranking or performance pre
 - Accumulate revisits to the same area.
 - Persist time across save/load.
 - Display area playtime only after the area is completed.
-- Display total campaign playtime and per-area breakdown only at final completion.
+- Display total Timeline playtime and per-area breakdown only at final campaign completion.
 - No medals, grades, speed ratings or leaderboard in the baseline.
 
 ### Extra Event count
 
-After each area is completed, display the number of Ex completed in that area, e.g. `Extra Events: 1/2` or `0/2`.
+After each area is completed, display the number of Ex completed in that area, for example **Extra Events: 1/2** or **0/2**.
 
 - Do not reveal the total number of Ex before or during the area.
-- No Ex counter in HUD, Pause or Settings.
-- Ex remains optional and does not affect Main Event/campaign completion.
-- Counts are saved per Timeline.
+- No Ex counter in HUD, Pause Menu or Settings.
+- Ex remains optional and does not affect Main Event or campaign completion.
+- Counts and results are saved per Timeline.
 
 ### Area completion screen — suggested content
 
 - Area name.
 - Accumulated time in that area.
-- `Extra Events completed / available`.
+- Extra Events completed / available.
 - Continue.
 
 ### Final completion screen — suggested content
 
 - Total Timeline completion time.
 - Per-area time table.
-- Per-area Ex counts may be shown with the relevant completion records.
-- No score/rank/medals.
+- Per-area Extra Event counts.
+- No score, rank or medals.
 
 ## 7. Menus
 
@@ -137,7 +137,7 @@ After each area is completed, display the number of Ex completed in that area, e
 - Credits
 - Quit
 
-Profile selection/creation is part of the initial player flow and may be presented before the campaign menu. Exact menu flow remains to be implemented.
+Profile selection/creation is part of the initial player flow and may be presented before the campaign menu. Exact menu flow remains an implementation detail.
 
 ### Pause Menu
 
@@ -146,7 +146,7 @@ Profile selection/creation is part of the initial player flow and may be present
 - Return to Main Menu
 - Quit Game
 
-No playtime or Ex denominator shown in pause.
+No playtime or Extra Event denominator is shown in Pause.
 
 ### Settings categories
 
@@ -166,7 +166,7 @@ Baseline features:
 - Optional audio captions for important audio cues.
 - Text size options.
 - Brightness adjustment.
-- Camera bob can be reduced/disabled.
+- Camera bob can be reduced or disabled.
 - Motion blur can be disabled; Off by default.
 - Separate audio volume controls.
 - Controller support planned before release.
@@ -183,4 +183,4 @@ Prepare localization-ready UI and content from the beginning:
 
 ## 10. UX reference policy
 
-Use familiar patterns from successful first-person exploration games as references, not as instructions to copy an entire game's UX. Every borrowed pattern must be checked against immersion, simplicity, accessibility, performance and solo-dev cost.
+Use familiar patterns from successful first-person exploration games as references, not as instructions to copy an entire game's UX. Every reference pattern must be assessed against immersion, simplicity, accessibility, performance and solo-developer cost.
