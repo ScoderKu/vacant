@@ -2,37 +2,41 @@
 
 **Familiar controls. Unfamiliar experiences.**
 
-VACANT là game khám phá và giải đố kinh dị tâm lý góc nhìn thứ nhất, tập trung vào môi trường có hành vi không như kỳ vọng, những câu chuyện liên kết và cảm giác mắc kẹt trong một thế giới vẫn tuân theo các quy luật vật lý thông thường.
+VACANT is a first-person psychological-horror exploration and puzzle game built around environmental behavior, connected stories, and the feeling of becoming trapped in an otherwise physically plausible world.
 
-Dự án hiện ở giai đoạn **Design / Pre-production**. Bộ tài liệu này là khung tham chiếu cho thiết kế, tiến độ và quá trình triển khai Godot 4.
+The project is in **Design / Pre-production**. This repository is the source of truth for project-facing design and production documentation. All repository documentation and all player-facing in-game text are written in **English**. Private design discussions may use Vietnamese; they are not project documentation unless deliberately translated, reviewed, and approved.
 
-> **Trạng thái quyết định:** Approved Baseline có nghĩa là đã được người dùng duyệt và dùng làm phương án hiện tại. Nó không phải cam kết bất biến. Prototype, playtest, kiểm thử hiệu năng và thực tế sản xuất có thể dẫn đến điều chỉnh.
+## Project status
 
-## Tài liệu
+The approved design baseline is intentionally revisable. Prototype results, playtests, performance measurements, and production realities may justify changes. **Approved Baseline** means the current agreed direction, not an immutable rule.
 
-Bắt đầu từ [Documentation Index](docs/README.md).
+## Documentation
 
-| Tài liệu | Nội dung |
+Start with the [Documentation Index](docs/README.md).
+
+| Document | Scope |
 |---|---|
-| [Project Charter](docs/00_PROJECT_CHARTER.md) | Tầm nhìn, định vị, nguyên tắc và phạm vi |
-| [Game Design](docs/01_GAME_DESIGN.md) | Thể loại, cốt truyện, cấu trúc năm khu vực, art/audio direction |
-| [Gameplay & UX](docs/02_GAMEPLAY_AND_UX.md) | Điều khiển, tương tác, HUD, menu, accessibility và completion UI |
-| [Event & Level Progression](docs/03_EVENT_AND_LEVEL_PROGRESSION.md) | Main / Mandatory / Extra Events và Main Loop trigger |
-| [Save, Profile & Timeline](docs/04_SAVE_PROFILE_TIMELINE.md) | Profile, Campaign, Replay Timeline, Safe Zone, Save Barrier |
-| [Technical Direction](docs/05_TECHNICAL_DIRECTION.md) | Godot, kiến trúc đề xuất và cách tổ chức hệ thống |
-| [Performance & Compatibility](docs/06_PERFORMANCE_AND_COMPATIBILITY.md) | Mục tiêu iGPU, máy test, renderer và ngân sách tài nguyên |
-| [Production Plan](docs/07_PRODUCTION_PLAN.md) | Vertical Slice, roadmap, workflow và kiểm soát scope |
-| [Open Decisions](docs/08_OPEN_DECISIONS.md) | Những nội dung chưa chốt, giả định và rủi ro |
-| [Templates](docs/templates/) | Mẫu đặc tả level, event và feature |
+| [Project Charter](docs/00_PROJECT_CHARTER.md) | Vision, positioning, design pillars, scope and decision governance |
+| [Game Design Document](docs/01_GAME_DESIGN.md) | High concept, narrative, five areas, art and audio direction |
+| [Gameplay & UX](docs/02_GAMEPLAY_AND_UX.md) | Movement, interaction, object handling, HUD, menus and accessibility |
+| [Event & Level Progression](docs/03_EVENT_AND_LEVEL_PROGRESSION.md) | Main, Mandatory and Extra Events; progression constraints |
+| [Save, Profile & Timeline](docs/04_SAVE_PROFILE_TIMELINE.md) | Profiles, Campaign Timelines, Replay, Safe Zones and Save Barriers |
+| [Technical Direction](docs/05_TECHNICAL_DIRECTION.md) | Godot 4 architecture and project organization proposals |
+| [Performance & Compatibility](docs/06_PERFORMANCE_AND_COMPATIBILITY.md) | iGPU targets, test hardware, renderer evaluation and content budgets |
+| [Production Plan](docs/07_PRODUCTION_PLAN.md) | Pre-production, prototype, Vertical Slice and production workflow |
+| [Open Decisions](docs/08_OPEN_DECISIONS.md) | Unresolved decisions, assumptions and risks |
+| [Language Policy](docs/09_LANGUAGE_POLICY.md) | Repository language, player-facing text and localization |
+| [Templates](docs/templates/) | Level, event and feature specification templates |
 
-## Nguyên tắc làm việc
+## Core principles
 
-- Không thay đổi quyết định đã duyệt một cách âm thầm. Mọi thay đổi đáng kể cần được ghi vào decision log.
-- Behavioral Loop chi tiết và Puzzle Rules vẫn đang chờ người dùng hoàn thiện; tài liệu không tự ý chốt thay.
-- Ưu tiên một feature nhỏ, có thể kiểm thử độc lập, trước khi mở rộng.
-- Giữ scope phù hợp với solo developer.
-- Không hy sinh gameplay hoặc chất lượng nghệ thuật chỉ để hỗ trợ phần cứng quá cũ; ưu tiên PC phổ thông và iGPU tầm trung.
+- Grounded, physically plausible psychological horror.
+- Distinctive but approachable gameplay and intuitive UX.
+- Story and atmosphere over visual spectacle.
+- Support mainstream PCs and mid-range integrated GPUs without sacrificing the experience merely to support very old hardware.
+- Keep scope realistic for a solo developer.
+- Treat approved decisions as a baseline that can be revised with evidence.
 
-## Trạng thái repo
+## Repository status
 
-Bản tài liệu này được chuẩn bị để khởi tạo bộ documentation trong repository. Chưa có mã game hoặc project Godot được xác nhận trong repo tại thời điểm soạn bộ tài liệu.
+This documentation describes the agreed design direction. It does not claim that a Godot project, gameplay systems, or performance targets have already been implemented or validated.

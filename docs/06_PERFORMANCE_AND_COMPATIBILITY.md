@@ -1,97 +1,96 @@
-# 06 — Performance & Compatibility Targets
+# 06 — Performance & Compatibility Direction
 
-**Status:** APPROVED target direction; all numbers are PROVISIONAL until benchmarked.  
+**Status:** APPROVED TARGET DIRECTION; numeric targets and renderer require validation.  
 **Last updated:** 2026-12-10
 
 ## 1. Hardware philosophy
 
-VACANT is **iGPU-first for mainstream PCs**, but does not sacrifice too much visual quality or gameplay to support extremely old/weak computers.
+VACANT should be designed for mainstream PCs from roughly the last 7–8 years, including mid-range integrated GPUs. It should not sacrifice core gameplay or too much visual quality solely to support extremely old or weak hardware.
 
-Target is playable, stable experience on mainstream mid-range PCs from roughly the last 7–8 years, particularly decent integrated GPUs. Very old hardware remains useful for compatibility/stress testing, not as the primary design anchor.
+Older machines remain useful for compatibility and stress testing, but they are not the primary design anchor.
 
-## 2. Provisional target tiers
+## 2. Provisional performance targets
 
-| Tier | Reference class | Initial target |
+| Target tier | Reference class | Initial target |
 |---|---|---|
-| Lower-bound iGPU | Intel UHD 620 class or equivalent | 720p / 30 FPS, Low |
-| Recommended iGPU | Radeon 660M class or equivalent | 1080p / 60 FPS, Low–Medium |
-| Older discrete GPU test | GTX 970 class | 1080p performance and compatibility test |
-| High reference | RTX 2070 SUPER system | Higher visual quality / reference performance |
-| Legacy stress | HD Graphics 4000, GT 730 | Compatibility and bottleneck investigation only |
-| Very weak smoke test | UHD 600, 4 GB RAM | Launch/load smoke test only; not a required target |
+| Lower-bound iGPU | Intel UHD 620 class | 720p / 30 FPS, Low |
+| Recommended iGPU | AMD Radeon 660M class | 1080p / 60 FPS, Low–Medium |
+| Older discrete GPU test | GeForce GTX 970 class | 1080p / 60 FPS target, subject to testing |
+| High-end reference | GeForce RTX 2070 SUPER | Quality and performance reference |
 
-Targets are planning goals, not published minimum/recommended requirements.
+These are development targets, not published minimum/recommended requirements. Confirm through exported builds and representative scenes.
 
-## 3. Developer's available test hardware
+## 3. Available test hardware
 
-| Device | CPU / GPU | RAM | Role |
+| CPU / Device | GPU | RAM | Testing role |
 |---|---|---:|---|
-| Laptop A | Intel Core i7-3520M / HD Graphics 4000 | 8 GB single-channel | Legacy CPU/iGPU stress test |
-| Laptop B | Celeron N4020 / UHD Graphics 600 | 4 GB | Very-low-end smoke test only; not a primary target |
-| Laptop C | Intel Core i5-8625U / UHD 620 | 16 GB dual-channel | Lower-bound iGPU test |
-| Laptop D | Ryzen 5 6600H / Radeon 660M | 32 GB dual-channel | Recommended iGPU target test |
-| Desktop GPU A | GeForce GT 730, 1 GB GDDR5 | System-dependent | Legacy GPU compatibility test |
-| Desktop GPU B | GeForce GTX 970 | System-dependent | Older discrete-GPU test |
-| Main development PC | Ryzen 7 1700 / RTX 2070 SUPER 8 GB | 32 GB DDR4-2133 | Development and high-reference test |
+| Intel Core i7-3520M | Intel HD Graphics 4000 | 8 GB single-channel | Old hardware compatibility/stress |
+| Intel Celeron N4020 | Intel UHD Graphics 600 | 4 GB | Very-low-end smoke test only; not a target |
+| Intel Core i5-8625U | Intel UHD Graphics 620 | 16 GB dual-channel | Lower-bound iGPU reference |
+| AMD Ryzen 5 6600H | Radeon 660M | 32 GB dual-channel | Recommended iGPU reference |
+| GeForce GT 730 | 1 GB GDDR5 | System-dependent | Legacy discrete GPU compatibility |
+| GeForce GTX 970 | Discrete GPU | System-dependent | Older discrete GPU reference |
+| Ryzen 7 1700 desktop | RTX 2070 SUPER 8 GB | 32 GB DDR4-2133 | Main development/high-end reference |
 
-Record exact driver versions, power mode, resolution and memory configuration during benchmark runs. Laptop performance can vary with thermal and power limits.
+The Celeron N4020 system is extremely limited and should not dictate visual or gameplay compromises. The i7-3520M and GT 730 are useful for additional compatibility checks.
 
-## 4. Renderer strategy
+## 4. Renderer evaluation
 
-- Godot Compatibility Renderer is the preferred prototype candidate for broad compatibility.
-- Godot Mobile Renderer remains a candidate and must be compared in a representative benchmark scene.
-- Renderer is NOT finalized until test results show the best balance of iGPU performance, visual quality, feature support and target-platform needs.
-- Forward+ is not currently a target requirement.
+- Compatibility Renderer is the preferred prototype candidate for broad compatibility.
+- Mobile Renderer should be benchmarked against Compatibility using the same representative scene.
+- Do not finalize the renderer until the benchmark scene has been tested on the available hardware.
+- Forward+ is not currently required by the visual direction.
 
-## 5. Graphics budget
+Renderer selection must consider actual feature needs, performance, driver stability and desktop-first deployment—not assumptions based on renderer names alone.
 
-Preferred direction:
-- Baked/static lighting wherever practical.
-- Restrained dynamic lights and shadows.
-- Simple reusable materials and shaders.
-- Mostly 512px–1K textures, selective 2K when visible detail justifies it.
-- Modular assets and carefully reused geometry/materials.
-- Restrained particles and post-processing.
-- Avoid relying on ray tracing, volumetric fog, SSR, SDFGI, VoxelGI or expensive screen-space effects.
+## 5. Visual performance guidelines
 
-Low settings must preserve gameplay information: important lights, object readability, puzzle clues and event cues cannot disappear merely because a setting is Low. Quality settings may reduce peripheral fidelity, shadow resolution/distance, texture quality, or optional effects, not core clues.
+- Prefer baked lighting where practical.
+- Use simple shaders and reusable materials.
+- Most textures should be 512 px–1K; use 2K selectively for important close-up assets.
+- Avoid routine use of 4K textures.
+- Limit dynamic lights and shadow-casting lights.
+- Avoid reliance on ray tracing, volumetric fog, screen-space reflections, SDFGI and VoxelGI.
+- Use restrained particles and post-processing.
+- Prefer modular geometry and reusable props.
+- Low settings must preserve gameplay-critical clues, object readability, necessary lighting and puzzle information.
 
-## 6. Storage target
+## 6. CPU, physics and memory guidelines
 
-- Installation target: approximately 3–5 GB.
-- If approaching or exceeding 8 GB, review textures, audio, duplicate assets, unused resources and build packaging.
-- This is a soft production target, not a hard limit.
-- Compress audio appropriately without damaging the audio design pillar.
+- Use controlled object handling rather than unrestricted rigid-body simulation for every object.
+- Use event-driven state updates instead of polling many objects every frame.
+- Reuse scene instances and resources where appropriate.
+- Load area content deliberately; avoid keeping the entire world active without a reason.
+- Profile shared GPU memory as well as ordinary system RAM on iGPU devices.
+- Monitor shader compilation and first-use stutter.
 
-## 7. Benchmark scene
+## 7. Installation size
 
-Build a reusable benchmark/vertical-slice scene containing:
-- One main room, one corridor, one side room.
-- First-person controller and camera.
-- Contextual interaction.
-- One controlled held object with inspection and placement.
-- One representative puzzle.
-- 2–4 clues.
-- One or two environment changes.
-- Representative ambience, positional audio and interaction sounds.
-- One Safe Zone and one checkpoint/save test.
+- Initial installation-size target: approximately 3–5 GB.
+- Reassess asset compression, duplicated resources and unused content when approaching or exceeding 8 GB.
+- Do not damage important audio or visual quality solely to hit a size number.
 
-Compare Compatibility and Mobile using the same content and settings.
+## 8. Benchmark scene and test protocol
 
-## 8. Measurements
+Build one reusable Performance Benchmark Scene/Vertical Slice containing:
+- One representative room, one corridor and one side room.
+- Player controller and camera.
+- Interaction and controlled object handling.
+- One puzzle with representative clues.
+- One or two environmental changes.
+- Ambient and positional audio.
+- One Safe Zone and a save/checkpoint test.
 
-Record:
-- Average FPS.
-- 1% low FPS (or equivalent frame-time percentile).
+Measure:
+- Average FPS and 1% lows.
 - Frame time and visible stutter.
-- CPU and GPU load where measurable.
-- RAM usage and GPU/shared memory usage.
-- Scene/load transition times.
-- Stability after 10–15 minutes.
-- Thermal/power throttling on laptops.
+- CPU/GPU utilization where available.
+- System RAM and shared GPU memory.
+- Scene and application load times.
+- Performance after 10–15 minutes to detect thermal/power throttling.
 
-Test exported builds, not only the Godot editor. Use the same scene, resolution, graphics settings and test route for comparisons.
+Use exported game builds, not only the Godot editor. Record resolution, graphics settings, power mode, driver and thermal conditions for each test.
 
-## 9. Acceptance principle
+## 9. Validation rule
 
-Do not compromise core gameplay or essential atmosphere to gain compatibility with hardware far below the target tier. First optimize avoidable costs and asset choices; only then consider visual trade-offs. Any important visual reduction requires a check that it does not remove a clue or alter puzzle readability.
+A target is VALIDATED only after repeatable tests on representative hardware. Until then, all figures in this document remain provisional development targets.

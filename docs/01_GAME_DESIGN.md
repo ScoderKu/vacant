@@ -1,13 +1,13 @@
 # 01 — Game Design Document
 
-**Status:** APPROVED BASELINE (một số chi tiết narrative/loop vẫn OPEN)  
+**Status:** APPROVED BASELINE; detailed narrative content, Behavioral Loop rules and Puzzle Rules remain partially OPEN.  
 **Last updated:** 2026-12-10
 
 ## 1. High concept
 
-VACANT là trải nghiệm khám phá kinh dị tâm lý góc nhìn thứ nhất. Người chơi đi qua các cơ sở và môi trường có vẻ bình thường, nhưng nhận thấy những chi tiết, quy trình và trạng thái môi trường không còn khớp với kỳ vọng của mình.
+VACANT is a first-person psychological-horror exploration experience. The player moves through facilities and environments that initially appear ordinary, then notices that details, procedures, and world states no longer match their expectations.
 
-Không có lời giải thích siêu nhiên được xác nhận. Nỗi sợ đến từ sự bất nhất, cô độc, sự mất phương hướng và cảm giác bị một hệ thống vô hình bỏ lại.
+The game does not confirm a supernatural explanation. Fear comes from inconsistency, isolation, disorientation, and the feeling of being abandoned by an invisible system.
 
 ## 2. Genre and experience
 
@@ -15,101 +15,87 @@ Không có lời giải thích siêu nhiên được xác nhận. Nỗi sợ đ�
 - Exploration and environmental puzzle solving.
 - Connected local stories.
 - Realistic with ambiguous elements.
-- Không nhấn mạnh combat hoặc chase sequences.
+- Combat and chase sequences are not the focus.
 
 ## 3. Core experience loop
 
-1. Khám phá một địa điểm.
-2. Quan sát và hình thành kỳ vọng về trạng thái bình thường.
-3. Ghi nhớ các chi tiết hoặc phát hiện manh mối.
-4. Nhận ra một thay đổi hoặc sự bất nhất.
-5. Điều tra, tương tác và suy luận.
-6. Giải quyết một vấn đề hoặc mở ra phần tiếp theo của câu chuyện.
+1. Explore a location.
+2. Observe it and form an expectation of its normal state.
+3. Remember details and discover clues.
+4. Notice a change or inconsistency.
+5. Investigate, interact, and reason about what happened.
+6. Resolve a problem or uncover the next part of the story.
 
-Đây là vòng trải nghiệm cấp cao, không thay thế thiết kế chi tiết Behavioral Loop hay Puzzle Rules.
+This is a high-level experience loop. It does not replace the detailed Behavioral Loop or Puzzle Rules, which remain OPEN.
 
 ## 4. Five areas
 
-| Area | Tên | Vai trò định hướng |
+| Area | Title | Intended role |
 |---|---|---|
-| 01 | The Familiar | Giới thiệu không gian, tương tác và cách quan sát |
-| 02 | The Disturbance | Mở rộng cảm giác môi trường không còn nhất quán |
-| 03 | The Repetition | Đẩy mạnh cảm giác lặp lại, mắc kẹt và hệ quả |
-| 04 | The Unknown | Mở rộng bí ẩn và các mối liên hệ giữa cơ sở |
-| 05 | The Exit | Đưa câu chuyện và trải nghiệm đến kết thúc |
+| 01 | The Familiar | Introduce the environment, interactions, and observation |
+| 02 | The Disturbance | Expand the sense that the environment is no longer consistent |
+| 03 | The Repetition | Intensify repetition, entrapment, and consequences |
+| 04 | The Unknown | Expand the mystery and connections between facilities |
+| 05 | The Exit | Bring the story and player experience to a conclusion |
 
-Các mô tả trên là vai trò định hướng, chưa phải level breakdown chi tiết.
+These are directional roles, not complete level designs. Each area will receive its own story, Main Location, one Safe Zone, event graph, and content plan.
 
-## 5. Narrative framework
+## 5. Narrative structure
 
-- Cấu trúc Connected Stories: mỗi khu vực có một câu chuyện địa phương, đồng thời góp phần hé lộ một bí ẩn lớn hơn.
-- Một hệ thống/chương trình tổ chức bí mật hoạt động qua nhiều cơ sở.
-- Có dấu hiệu con người bị loại khỏi hồ sơ chính thức hoặc khỏi ký ức tập thể.
-- Người chơi ghép nối bằng chứng rời rạc, không được giải thích toàn bộ.
-- Chủ đề trung tâm: cô độc sâu sắc và nỗi sợ bị xóa khỏi ký ức của người khác.
+The narrative uses connected local stories. Each area has a local incident or story that can be understood through environmental evidence. Across the five areas, fragments suggest a larger secret institutional program/system operating across multiple facilities.
 
-### Protagonist twist — protected until the finale
+The organization appears to have removed people from official records. The game should imply a wider conspiracy without explaining every detail or confirming one definitive interpretation.
 
-Có khả năng nhân vật chính từng tự nguyện tham gia Internal Operations, sau đó bị loại khỏi hồ sơ mà không có lý do rõ ràng. Danh tính của người chơi có thể là nạn nhân, đồng phạm hoặc cả hai.
+### Narrative delivery
 
-Quy tắc bảo vệ:
+Primary delivery methods:
+- Environmental storytelling and object placement.
+- Photographs, records, notices, newspapers and institutional documents.
+- Audio recordings and environmental sound.
+- Repeated or missing objects, routines and spaces.
+- Contradictions between evidence sources.
 
-- Không tiết lộ hoặc foreshadow mạnh quá khứ/danh tính nhân vật chính trước phân đoạn cuối.
-- Bằng chứng ban đầu tập trung vào địa điểm, sự kiện và tổ chức, không tập trung vào việc người chơi từng làm việc cho tổ chức.
-- Kết thúc giữ mơ hồ; một hồ sơ nhân sự có thể xuất hiện nhưng không xác nhận mọi thứ.
-- Câu cuối dự kiến: “Did you really leave?”
+Avoid long exposition. Each piece of evidence should contribute a discovery, emotional beat, clue, or useful ambiguity.
 
-### Storytelling channels
+### Protected protagonist twist
 
-- Environmental storytelling: phương thức chính.
-- Documents, photographs, newspapers and records: bổ sung bằng chứng.
-- Audio recordings and environmental audio: tạo bối cảnh và gợi mở.
-- Không dùng exposition dài để giải thích bí ẩn.
+The protagonist may once have voluntarily participated in Internal Operations and later been removed from the records for reasons that remain unclear.
 
-### Separate evidence functions
+- Do not strongly foreshadow the protagonist's identity or past participation before the final sequence.
+- Earlier evidence should primarily reveal locations, incidents and the organization, not the protagonist's biography.
+- The ending may leave the protagonist as victim, accomplice, or both.
+- An ambiguous personnel file is a suitable final evidence form.
+- The ending should not explain the entire conspiracy.
+- The intended final line is: **“Did you really leave?”**
 
-- **Narrative Evidence:** giúp hiểu sự kiện, con người hoặc tổ chức.
-- **Puzzle Clue:** giúp suy luận cách giải quyết một vấn đề gameplay.
-- Một vật thể có thể phục vụ cả hai, nhưng không nên buộc người chơi đọc toàn bộ lore để giải một puzzle cơ bản.
+## 6. Emotional and thematic direction
 
-## 6. World and environmental behavior
+- Foundation: profound loneliness.
+- Supporting tones: melancholy, nostalgia and restrained uncanny repetition.
+- The player should feel isolated rather than constantly threatened by an enemy.
+- Relief after finding a way out is an essential emotional reward.
+- Repetition should be used deliberately, not as filler.
 
-Mọi thay đổi phải có cách giải thích vật lý hợp lý, dù người chơi không nhất thiết biết nguyên nhân.
-
-Ví dụ được phép:
-- Ghế, ảnh, giấy tờ hoặc đồ vật bị dịch chuyển.
-- Cửa thay đổi trạng thái khóa/mở.
-- Đèn hoặc nguồn điện chuyển trạng thái.
-- Tuyến đường bị chặn/mở thông qua cửa, khóa hoặc hệ thống kiểm soát.
-- Thiết bị phát âm thanh khác thường.
-- Hồ sơ, quyền truy cập hoặc thông tin vận hành không nhất quán.
-
-Không dùng:
-- Hành lang tự biến dạng hoặc dịch chuyển không thể giải thích.
-- Phòng có hình học bất khả thi.
-- Vật thể teleport hoặc thay đổi vị trí theo phép thuật.
-- Quái vật/ma quỷ làm nguyên nhân chính.
+Recurring motifs may include an empty chair, an unfinished routine, a missing person/place, clocks and calendars, windows showing ordinary outside life, and repeated photographs. A motif is not automatically a puzzle clue; distinguish atmosphere, narrative evidence and gameplay clues.
 
 ## 7. Art direction
 
-- Retro analog cuối thập niên 1980 đến 1990.
-- Màu chủ đạo: beige, faded yellow, grey-blue, green.
-- Vật liệu cũ, hao mòn, có dấu vết sử dụng.
-- Subtle film grain và hiệu ứng tiết chế.
-- Không quá bóng bẩy hoặc “đẹp như showroom”.
-- Giữ độ đọc của tài liệu, vật thể và tín hiệu gameplay.
-
-Motifs có thể dùng: empty chair, unfinished routine, missing person/place, clocks/calendars, windows nhìn ra cuộc sống bình thường, repeated photographs. Motif không mặc định là puzzle.
+- Late-1980s to 1990s retro analog visual language.
+- Muted beige, faded yellow, grey-blue and green.
+- Worn institutional materials and believable wear.
+- Restrained effects and subtle film grain.
+- Clear visual readability; avoid excessive darkness that hides important clues.
+- Prioritize composition, lighting and prop storytelling over polygon counts or high-end effects.
 
 ## 8. Audio direction
 
-Audio là trụ cột từ đầu:
-- Ambience có nguồn vật lý hợp lý.
-- Âm thanh định hướng và khoảng cách.
-- Âm thanh thiết bị, điện, thông gió, cửa, bước chân và vật thể.
-- Sự im lặng và thay đổi nhỏ trong ambience có giá trị.
-- Những tín hiệu âm thanh quan trọng phải được xem xét cho audio captions/accessibility.
+Audio is a core pillar, not a final polish task:
+- Plausible sources for environmental sounds.
+- Positional cues and changes in acoustic behavior.
+- Ambience and silence used intentionally.
+- Distinctive object interaction sounds.
+- Audio clues must have accessibility alternatives where they are gameplay-critical.
 
-## 9. Scope guardrails
+## 9. Scope and quality
 
-Mọi nội dung phải phục vụ ít nhất một mục đích: gameplay, trải nghiệm/atmosphere hoặc narrative. Không thêm hệ thống mới nếu không tạo giá trị đủ lớn so với chi phí phát triển, hiệu năng và kiểm thử.
+The intended complete campaign is approximately 3–4 hours. The five areas should feel distinct without requiring five entirely separate technology stacks or asset libraries. Reuse modular assets and systems, but vary layout, evidence, event logic, lighting and sound so that areas do not feel like reskins.

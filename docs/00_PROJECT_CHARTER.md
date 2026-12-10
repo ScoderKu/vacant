@@ -5,88 +5,87 @@
 
 ## 1. Product statement
 
-VACANT là game first-person psychological horror tập trung vào khám phá, suy luận và những thay đổi đáng ngờ trong một môi trường vật lý quen thuộc.
+VACANT is a first-person psychological-horror exploration and puzzle game focused on discovery, reasoning, and unsettling changes within familiar, physically plausible environments.
 
 **Creative principle:** “The world does not break the rules of reality. It simply stops playing by the player's expectations.”
 
 **Positioning line:** “Familiar controls. Unfamiliar experiences.”
 
-Game không cạnh tranh với AAA bằng quy mô hoặc hiệu ứng đồ họa. VACANT hướng đến dấu ấn riêng thông qua gameplay dễ tiếp cận nhưng khác biệt, UX rõ ràng, câu chuyện cuốn hút và bầu không khí nhất quán.
+VACANT is not intended to compete with AAA games through scale or visual spectacle. It aims to stand out through distinctive but approachable gameplay, clear and intuitive UX, compelling storytelling, and a consistent atmosphere.
 
 ## 2. Project goals
 
-- Tạo trải nghiệm psychological horror grounded, không dựa vào quái vật hoặc chiến đấu.
-- Khiến người chơi tò mò, nghi ngờ, cảm thấy bị mắc kẹt và cuối cùng được giải thoát khi tự tìm ra lối đi.
-- Dùng các hệ thống gameplay có thể tái sử dụng, đủ sâu nhưng không phức tạp quá mức.
-- Hỗ trợ tốt PC phổ thông và iGPU tầm trung mà không hy sinh quá nhiều chất lượng hình ảnh hoặc gameplay.
-- Giữ scope thực tế cho một solo developer.
+- Deliver grounded psychological horror without relying on monsters or combat.
+- Make players curious and suspicious, create a strong sense of being trapped, and deliver meaningful relief when they find a way forward.
+- Use reusable systems that provide depth without unnecessary complexity.
+- Support mainstream PCs and mid-range integrated GPUs without excessive sacrifices to visual quality or gameplay.
+- Keep the scope realistic for a solo developer.
+- Make the game easy to learn while allowing situations and discoveries to feel unfamiliar.
 
 ## 3. Product scope
 
-- Góc nhìn: First-person, 3D.
-- Thể loại: Psychological horror, exploration, puzzle.
-- Engine: Godot 4, GDScript.
-- Cấu trúc: 5 khu vực, các câu chuyện địa phương liên kết với bí ẩn lớn hơn.
-- Thời lượng mục tiêu: khoảng 3–4 giờ cho một lượt campaign thông thường.
-- Desktop-first; mobile là hướng port sau, không phải ràng buộc làm suy giảm bản desktop trong giai đoạn đầu.
+- **View:** 3D, first-person.
+- **Genre:** Psychological horror, exploration and puzzles.
+- **Engine:** Godot 4; GDScript.
+- **Structure:** Five areas containing connected local stories that contribute to a larger mystery.
+- **Target playtime:** Approximately 3–4 hours for a typical campaign playthrough.
+- **Platform direction:** Desktop first. Mobile ports may follow later and must not constrain the initial desktop experience unnecessarily.
 
 ## 4. Non-goals
 
-Các mục sau không thuộc định hướng hiện tại:
-
-- Combat-focused gameplay, hệ thống vũ khí hoặc quái vật truy đuổi.
-- Health, stamina, death, conventional Game Over hoặc punishment mất tiến trình.
-- Supernatural entities, portal, teleportation, impossible geometry, non-Euclidean space hoặc literal reality distortion.
-- Open world lớn, crafting, skill tree, economy hoặc inventory nặng.
-- Phụ thuộc ray tracing, volumetric fog, SSR, SDFGI, VoxelGI hoặc hiệu ứng GPU cao cấp.
-- Online account, server leaderboard hoặc cloud save ở phiên bản đầu.
+The current direction does not include:
+- Combat-focused gameplay, weapon systems, or monster-chase gameplay as a core loop.
+- Health, stamina, death, conventional Game Over, or punishment through loss of important progress.
+- Supernatural entities, portals, teleportation, impossible geometry, non-Euclidean spaces, or literal reality distortion.
+- A large open world, crafting, skill trees, economy systems, or a complex inventory.
+- Dependence on ray tracing, volumetric fog, screen-space reflections, SDFGI, VoxelGI, or other high-end GPU effects.
+- Online accounts, server leaderboards, or cloud saves in the initial release.
 
 ## 5. Design pillars
 
 ### Pillar 1 — Grounded unease
 
-Môi trường vẫn tuân theo vật lý thông thường. Sự bất an đến từ đồ vật, lối đi, ánh sáng, khóa cửa, tài liệu, âm thanh và quy trình vận hành thay đổi trái với kỳ vọng.
+The environment obeys ordinary physical rules. Unease comes from objects, routes, lighting, locks, documents, sounds, access systems, and procedures behaving differently from what the player expects.
 
 ### Pillar 2 — Readable, approachable interaction
 
-Điều khiển quen thuộc; một nút tương tác chính; ít HUD; người chơi tập trung vào thế giới thay vì học một bộ điều khiển phức tạp.
+Use familiar controls, one primary contextual interaction button, and minimal HUD. Players should focus on the world rather than learning a complicated control scheme.
 
 ### Pillar 3 — Discovery over exposition
 
-Câu chuyện được kể qua môi trường, tài liệu, ảnh, âm thanh và các dấu vết. Không giải thích toàn bộ bí ẩn bằng exposition dài.
+Tell the story through environments, documents, photographs, recordings, and traces. Do not explain the entire mystery through long exposition.
 
 ### Pillar 4 — Trapped, then released
 
-Trải nghiệm cảm xúc chủ đạo là nhận ra mình bị mắc kẹt, dần tuyệt vọng, rồi cảm nhận sự giải thoát mạnh mẽ khi tự tìm được cách tiếp tục.
+The intended emotional arc is to recognize that progress has become difficult or apparently impossible, feel increasingly trapped, and then experience strong relief after independently discovering the correct way forward.
 
 ### Pillar 5 — Lean production, real quality
 
-Tái sử dụng hệ thống và tài nguyên; không tạo tính năng chỉ vì thú vị về kỹ thuật. Mỗi tính năng phải đóng góp thực sự cho gameplay, UX hoặc câu chuyện.
+Reuse systems and assets. Do not add a feature simply because it is technically interesting. Each feature must provide meaningful value to gameplay, UX, accessibility, or the story.
 
 ## 6. Production constraints
 
-- Solo developer.
-- Prototype mục tiêu: 10–20 phút, khối lượng ước tính 30–80 giờ (2–4 tuần ở mức 15–20 giờ/tuần).
-- Ngân sách lập kế hoạch ban đầu: khoảng 500–1.500 EUR, giải ngân theo giai đoạn.
-- Ước tính full-game trước đây: khoảng 900–1.450 giờ; đây chỉ là planning estimate, cần cập nhật sau Vertical Slice.
-- Giới hạn scope là yêu cầu cốt lõi, không phải hoạt động tối ưu hóa cuối dự án.
+- Solo-developed project.
+- Prototype target: 10–20 minutes.
+- Initial prototype capacity estimate: 30–80 hours (2–4 weeks at 15–20 hours per week). This is a planning estimate, not a delivery commitment.
+- Initial planning budget: approximately EUR 500–1,500, spent in stages.
+- Earlier full-game workload estimate: approximately 900–1,450 hours. This is provisional and must be revised after the Vertical Slice.
+- Scope control is a production requirement, not merely a final optimization task.
 
 ## 7. Decision governance
 
-Approved Baseline không có nghĩa là bất biến. Thay đổi cần:
-
-1. Nêu rõ vấn đề hoặc bằng chứng khiến cần thay đổi.
-2. Phân tích ảnh hưởng tới gameplay, narrative, UX, performance, chi phí và save compatibility.
-3. Được người dùng duyệt trước khi coi là thay đổi baseline.
-4. Cập nhật các tài liệu liên quan và `CHANGELOG.md`.
+Approved Baseline does not mean immutable. A meaningful change should:
+1. State the problem or evidence that motivates the change.
+2. Assess effects on gameplay, narrative, UX, performance, cost, save compatibility and scope.
+3. Be approved by the developer before becoming the new baseline.
+4. Be reflected in all affected documents and recorded in CHANGELOG.md.
 
 ## 8. Success criteria
 
-VACANT thành công khi:
-
-- Người chơi hiểu cách điều khiển mà không cần tutorial dài.
-- Những thay đổi môi trường khiến người chơi muốn điều tra, không chỉ gây khó chịu.
-- Puzzle có thể suy luận từ manh mối trong game.
-- Main Loop không tạo softlock.
-- Low settings vẫn bảo toàn thông tin gameplay quan trọng.
-- Game có bầu không khí và câu chuyện đáng nhớ trong phạm vi mà solo developer có thể hoàn thiện.
+VACANT is on the right track when:
+- Players understand the controls without a lengthy tutorial.
+- Environmental changes make players curious and investigative rather than merely frustrated.
+- Puzzles can be reasoned through using evidence available in the game.
+- The Main Loop never creates a softlock.
+- Low settings preserve all gameplay-critical information.
+- The game delivers a memorable atmosphere and story within a scope a solo developer can complete.

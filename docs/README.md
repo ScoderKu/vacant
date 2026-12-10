@@ -1,50 +1,54 @@
 # VACANT Documentation Index
 
-**Tài liệu tham chiếu thiết kế và sản xuất — Baseline v1.0**  
-**Cập nhật:** 2026-12-10  
-**Trạng thái dự án:** Design / Pre-production
+**Documentation baseline:** v1.2  
+**Last updated:** 2026-12-10  
+**Project stage:** Design / Pre-production
 
-## Cách đọc tài liệu
+## Reading order
 
-1. Đọc `00_PROJECT_CHARTER.md` để hiểu mục tiêu và nguyên tắc không được đánh mất.
-2. Đọc `01_GAME_DESIGN.md` và `02_GAMEPLAY_AND_UX.md` để nắm trải nghiệm game.
-3. Đọc `03_EVENT_AND_LEVEL_PROGRESSION.md` và `04_SAVE_PROFILE_TIMELINE.md` để hiểu tiến trình và lưu game.
-4. Đọc `05_TECHNICAL_DIRECTION.md`, `06_PERFORMANCE_AND_COMPATIBILITY.md` và `07_PRODUCTION_PLAN.md` trước khi bắt đầu xây dựng prototype.
-5. Dùng `08_OPEN_DECISIONS.md` làm danh sách công việc thiết kế còn lại.
+1. Read the Project Charter for the product vision and constraints.
+2. Read the Game Design and Gameplay & UX documents for the intended player experience.
+3. Read Event & Level Progression and Save, Profile & Timeline for campaign progression and persistence rules.
+4. Read Technical Direction, Performance & Compatibility, and Production Plan before building the prototype.
+5. Use Open Decisions to track unresolved design questions and implementation risks.
+6. Use the templates when authoring individual levels, events, or features.
 
-## Quy ước trạng thái
+## Decision status conventions
 
-- **APPROVED BASELINE** — Người dùng đã duyệt; dùng làm phương án hiện tại, vẫn có thể điều chỉnh khi có lý do.
-- **PROPOSED** — Đề xuất kỹ thuật/thiết kế, chưa được duyệt cuối cùng.
-- **OPEN** — Chưa có quyết định; không tự suy diễn thành yêu cầu.
-- **VALIDATED** — Đã được kiểm chứng bằng prototype, playtest hoặc đo hiệu năng. Hiện chưa có mục tiêu kỹ thuật nào được xác nhận là VALIDATED chỉ từ tài liệu này.
-- **DEFERRED** — Cố ý để lại cho giai đoạn sau.
+- **APPROVED BASELINE** — Explicitly approved and used as the current project direction. It may be revised when evidence or production needs justify a change.
+- **PROPOSED** — A suggested design or technical approach that has not been approved as a final decision.
+- **OPEN** — Not yet decided. Do not treat assumptions as requirements.
+- **VALIDATED** — Tested through a prototype, playtest, or measured performance result. Documentation alone does not make a decision validated.
+- **DEFERRED** — Intentionally postponed to a later stage.
 
-## Phạm vi và nguồn sự thật
+## Source of truth and change management
 
-- Các tài liệu này tổng hợp những gì đã trao đổi và được duyệt đến ngày cập nhật.
-- Khi có thay đổi, cập nhật tài liệu liên quan và ghi lý do trong `CHANGELOG.md`.
-- Nếu hai tài liệu mâu thuẫn, ưu tiên quyết định mới nhất được người dùng xác nhận; sau đó cập nhật cả hai tài liệu để loại bỏ mâu thuẫn.
-- Behavioral Loop và Puzzle Rules vẫn **OPEN** ở mức thiết kế chi tiết. Các tài liệu chỉ ghi nhận định hướng và ràng buộc đã thống nhất.
+- These documents summarize the decisions approved as of the date shown in each document.
+- When a decision changes, update every affected document and record the reason in CHANGELOG.md.
+- If documents conflict, the latest explicit developer-approved decision takes precedence. Update conflicting documents afterward.
+- Detailed **Behavioral Loop** rules and formal **Puzzle Rules** remain OPEN. The documents record only agreed high-level constraints and must not invent missing rules.
+- The exact Main Location threshold at precisely 50% Mandatory completion remains OPEN.
+- All repository documentation and player-facing game content are authored in English. See the Language Policy.
 
-## Cây tài liệu
+## Documentation tree
 
-```text
+~~~text
 README.md
- docs/
- ├── README.md
- ├── 00_PROJECT_CHARTER.md
- ├── 01_GAME_DESIGN.md
- ├── 02_GAMEPLAY_AND_UX.md
- ├── 03_EVENT_AND_LEVEL_PROGRESSION.md
- ├── 04_SAVE_PROFILE_TIMELINE.md
- ├── 05_TECHNICAL_DIRECTION.md
- ├── 06_PERFORMANCE_AND_COMPATIBILITY.md
- ├── 07_PRODUCTION_PLAN.md
- ├── 08_OPEN_DECISIONS.md
- ├── CHANGELOG.md
- └── templates/
-     ├── LEVEL_DESIGN_TEMPLATE.md
-     ├── EVENT_SPEC_TEMPLATE.md
-     └── FEATURE_SPEC_TEMPLATE.md
-```
+docs/
+├── README.md
+├── 00_PROJECT_CHARTER.md
+├── 01_GAME_DESIGN.md
+├── 02_GAMEPLAY_AND_UX.md
+├── 03_EVENT_AND_LEVEL_PROGRESSION.md
+├── 04_SAVE_PROFILE_TIMELINE.md
+├── 05_TECHNICAL_DIRECTION.md
+├── 06_PERFORMANCE_AND_COMPATIBILITY.md
+├── 07_PRODUCTION_PLAN.md
+├── 08_OPEN_DECISIONS.md
+├── 09_LANGUAGE_POLICY.md
+├── CHANGELOG.md
+└── templates/
+    ├── LEVEL_DESIGN_TEMPLATE.md
+    ├── EVENT_SPEC_TEMPLATE.md
+    └── FEATURE_SPEC_TEMPLATE.md
+~~~
